@@ -1,0 +1,25 @@
+doctype html
+html
+  head
+    meta(charset='utf-8')
+    meta(name='viewport' content='width=device-width,initial-scale=1')
+    title Contact
+  body
+    h1 Contact
+    form(method='POST', action='/submit')
+      input(type='hidden', name='_csrf', value=csrfToken)
+      //- honeypot
+      input(type='text', name='hp' style='display:none')
+      label Name
+      input(type='text', name='name')
+      label Email
+      input(type='email', name='email')
+      label Message
+      textarea(name='message')
+      if process.env.HCAPTCHA_SITEKEY
+        //- For hCaptcha client integration you should include their script and widget.
+        //- This template assumes front-end will include widget and post hcaptcha_token
+        script(src='https://hcaptcha.com/1/api.js' async defer)
+        //- placeholder for the widget
+        .h-captcha(data-sitekey=process.env.HCAPTCHA_SITEKEY)
+      button(type='submit') Send

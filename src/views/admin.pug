@@ -1,0 +1,23 @@
+doctype html
+html
+  head
+    meta(charset='utf-8')
+    title Admin - Submissions
+  body
+    h1 Submissions
+    p
+      a(href='/admin/logout') Logout
+      |  | 
+      a(href='/admin/password') Change password
+    form(method='GET' action='/admin')
+      input(type='text' name='filter' placeholder='filter by name/email' value=filter)
+      input(type='number' name='per' value=per)
+      button(type='submit') Apply
+    p Total: #{total}
+    table(border='1')
+      tr
+        th id
+        th name
+        th email
+        th message
+        th ip
